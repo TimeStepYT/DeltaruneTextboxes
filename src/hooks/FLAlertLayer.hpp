@@ -143,7 +143,7 @@ class $modify(DeltaruneAlertLayer, FLAlertLayer) {
 	void changeButtons();
 	void changeTitle();
 	void handleSound();
-	cocos2d::CCLabelBMFont* createStar();
+	geode::Label* createStar();
 	void changeText();
 	void changeLook();
 	void decideToBlockKeys();

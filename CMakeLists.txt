@@ -20,7 +20,6 @@ add_library(${PROJECT_NAME} SHARED
     src/DeltaruneTextArea.cpp
     src/Events.cpp
     src/API.cpp
-    # Add any extra C++ source files here
 )
 
 if (NOT DEFINED ENV{GEODE_SDK})

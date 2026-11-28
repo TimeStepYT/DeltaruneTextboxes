@@ -194,14 +194,14 @@ void DeltaruneAlertLayer::handleSound() {
     initSoundRate();
 }
 
-CCLabelBMFont* DeltaruneAlertLayer::createStar() {
+geode::Label* DeltaruneAlertLayer::createStar() {
     auto const fields = m_fields.self();
     bool const noShadow = fields->noShadow;
     bool const noGradient = fields->noGradient;
     float const screenSize = fields->screenSize;
     auto const bg = fields->bg;
 
-    CCLabelBMFont* const star = CCLabelBMFont::create("*", fontStr);
+    auto star = geode::Label::create("*", fontStr);
 
     float xOffset = star->getContentWidth();
 
@@ -255,7 +255,7 @@ void DeltaruneAlertLayer::changeText() {
     auto const star = this->createStar();
 
     float xOffset = fields->contentXOffset;
-    float creatingWidth = bg->getContentWidth() - 120 - xOffset;
+    float creatingWidth = bg->getContentWidth() - 60 - xOffset;
     auto const deltaruneTextArea = DeltaruneTextArea::create(
         str,
         font,
