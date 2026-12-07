@@ -115,13 +115,14 @@ void DeltaruneAlertLayer::changeButtons() {
 
     auto* const fields = this->m_fields.self();
     auto* const bg = fields->bg;
+    bool const emptyText = fields->emptyText;
     
     this->m_buttonMenu->removeFromParent();
     this->m_buttonMenu = nullptr;
 
     fields->buttonMenu = CCMenu::create();
     fields->buttonMenu->setPositionX(bg->getContentWidth() / 2);
-    fields->buttonMenu->setPositionY(32);
+    fields->buttonMenu->setPositionY(emptyText ? bg->getContentHeight() / 2 : 32);
     fields->buttonMenu->setVisible(false);
 
     if (!m_button2) return;
@@ -129,7 +130,7 @@ void DeltaruneAlertLayer::changeButtons() {
     Button* newBtn1 = Button::createWithLabel(this->m_button1->m_caption, fontStr);
     newBtn1->setTag(0);
     newBtn1->setPositionX(positionStart + bg->getContentWidth() / 4);
-    newBtn1->setPositionY(fields->old_btnY - 1);
+    newBtn1->setPositionY(emptyText ? 0 : fields->old_btnY - 1);
     newBtn1->setAnimationType(Button::AnimationType::None);
     newBtn1->setTouchPriority(-1000);
     newBtn1->setActivateCallback([this](Button* button) {
@@ -139,7 +140,7 @@ void DeltaruneAlertLayer::changeButtons() {
     Button* newBtn2 = Button::createWithLabel(this->m_button2->m_caption, fontStr);
     newBtn2->setTag(1);
     newBtn2->setPositionX(positionStart + (bg->getContentWidth() / 4) * 3);
-    newBtn2->setPositionY(fields->old_btnY - 1);
+    newBtn2->setPositionY(emptyText ? 0 : fields->old_btnY - 1);
     newBtn2->setAnimationType(Button::AnimationType::None);
     newBtn2->setTouchPriority(-1000);
     newBtn2->setActivateCallback([this](Button* button) {
@@ -252,9 +253,10 @@ void DeltaruneAlertLayer::changeText() {
         capitalize(str);
     }
     
-    auto const star = this->createStar();
+    bool const emptyTwoButtonAlert = fields->emptyText && m_button2;
+    auto const star = emptyTwoButtonAlert ? nullptr : this->createStar();
 
-    float xOffset = fields->contentXOffset;
+    float xOffset = emptyTwoButtonAlert ? 0.f : fields->contentXOffset;
     float creatingWidth = bg->getContentWidth() - 60 - xOffset;
     auto const deltaruneTextArea = DeltaruneTextArea::create(
         str,
@@ -264,7 +266,7 @@ void DeltaruneAlertLayer::changeText() {
     );
     auto const newDesc = deltaruneTextArea->getTextArea();
     
-    newDesc->setPositionX(24 + xOffset + star->getContentWidth());
+    newDesc->setPositionX(24 + xOffset + (star ? star->getContentWidth() : 0.f));
     newDesc->setPositionY(bg->getContentHeight() - 23.f);
     newDesc->setZOrder(oldTextArea->getZOrder());
     newDesc->setID("content-text-area");
@@ -296,7 +298,8 @@ void DeltaruneAlertLayer::changeText() {
     textContentNode->setAnchorPoint({0.5f, 0.5f});
     fields->textContentNode = textContentNode;
     
-    textContentNode->addChild(star);
+    if (star)
+        textContentNode->addChild(star);
     textContentNode->addChild(newDesc);
         
     textContentNode->addChild(fields->buttonMenu);

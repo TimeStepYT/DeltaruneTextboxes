@@ -89,6 +89,7 @@ class $modify(DeltaruneAlertLayer, FLAlertLayer) {
 		bool reverseAnim = false;
 		bool showing = false;
 		bool incompatible = false;
+		bool emptyText = false;
 		bool dialog = false;
 		bool noShadow = false;
 		bool noGradient = false;

@@ -34,5 +34,4 @@ public:
     static constexpr char const* m_wave = "wave";
     static constexpr char const* m_gradient = "gradient";
     static constexpr char const* m_cPlus = "cplus";
-    static constexpr char const* m_runMoreButton = "runMoreBtn";
 };
