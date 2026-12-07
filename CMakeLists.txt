@@ -13,7 +13,6 @@ project(DeltaruneTextboxes VERSION 1.7.6)
 add_library(${PROJECT_NAME} SHARED
     src/hooks/FLAlertLayer.cpp
     src/hooks/DialogLayer.cpp
-    src/hooks/MenuLayer.cpp
     src/hooks/PurchaseItemPopup.cpp
     src/changeDesign.cpp
     src/ImageNode.cpp
