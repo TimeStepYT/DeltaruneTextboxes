@@ -230,9 +230,10 @@ bool DeltaruneAlertLayer::init(FLAlertLayerProtocol* delegate, char const* title
     bool const isEmpty = std::ranges::all_of(descString, [](unsigned char c) {
         return std::isspace(c);
     });
+    m_fields->emptyText = isEmpty;
     bool const prismLoaded = Loader::get()->isModLoaded("firee.prism");
     std::string_view prismString = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA";  // probably the easiest way to detect a Prism Menu alert :3
-    if ((prismLoaded && desc == prismString) || isEmpty) {
+    if ((prismLoaded && desc == prismString) || (isEmpty && !btn2)) {
         m_fields->incompatible = true;
         return true;
     }
