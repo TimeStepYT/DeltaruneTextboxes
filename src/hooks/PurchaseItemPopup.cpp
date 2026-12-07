@@ -1,3 +1,4 @@
+#include "../Global.hpp"
 #include "PurchaseItemPopup.hpp"
 
 using namespace geode::prelude;
@@ -34,6 +35,11 @@ void DeltarunePurchaseItemPopup::onCancel() {
 bool DeltarunePurchaseItemPopup::init(GJStoreItem* p0) {
     if (!PurchaseItemPopup::init(p0))
         return false;
+
+    if (Mod::get()->getSettingValue<bool>("apiMode") && !global::bypassDisable) {
+		this->m_fields->disableChanges = true;
+        return true;
+    }
 
     auto const title = this->m_mainLayer->getChildByType<CCLabelBMFont>(0)->getString();
     std::string content = "";

@@ -131,4 +131,8 @@ namespace deltarune_textboxes {
     void unlockTextSound() {
         global::lockedTextSound.reset();
     }
+
+    void setBypassDisabled(bool bypass) {
+        global::bypassDisable = bypass;
+    }
 }

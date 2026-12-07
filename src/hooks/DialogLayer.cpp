@@ -1,9 +1,15 @@
 #include "DialogLayer.hpp"
 #include "FLAlertLayer.hpp"
+#include "../Global.hpp"
 
 using namespace geode::prelude;
 
 void DeltaruneDialogLayer::changeDialogDesign(DialogObject* dialogObject) {
+	if (Mod::get()->getSettingValue<bool>("apiMode") && !global::bypassDisable) {
+		this->m_fields->disableChanges = true;
+        return;
+    }
+
 	std::vector<DialogObject*> objects;
 
 	m_fields->dialogObject = dialogObject;
@@ -78,13 +84,23 @@ void DeltaruneDialogLayer::changeDialogDesign(DialogObject* dialogObject) {
 void DeltaruneDialogLayer::displayDialogObject(DialogObject* obj) {
 	DialogLayer::displayDialogObject(obj);
 	this->changeDialogDesign(obj);
+	
+	if (this->m_fields->disableChanges)
+		return;
+
 	this->m_mainLayer->setVisible(false);
 	this->setVisible(false);
 }
 
 #ifndef GEODE_IS_IOS
 bool DeltaruneDialogLayer::ccTouchBegan(CCTouch* touch, CCEvent* event) {
+	if (this->m_fields->disableChanges)
+		return DialogLayer::ccTouchBegan(touch, event);
+
 	return false;
 }
-void DeltaruneDialogLayer::keyDown(enumKeyCodes key, double timestamp) {}
+void DeltaruneDialogLayer::keyDown(enumKeyCodes key, double timestamp) {
+	if (this->m_fields->disableChanges)
+		DialogLayer::keyDown(key, timestamp);
+}
 #endif

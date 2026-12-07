@@ -47,4 +47,8 @@ namespace deltarune_textboxes {
     GEODE_EVENT_EXPORT(geode::Result<bool>, lockTextSound, (std::string const& textSound), (textSound));
     
     GEODE_EVENT_EXPORT(void, unlockTextSound, (), ());
+
+    // If you set this to true, then it bypasses the "Disable" setting. Not needed if you use the creating events!
+    // Gets set to false after dialog finished!
+    GEODE_EVENT_EXPORT(void, setBypassDisabled, (bool bypass), (bypass));
 }

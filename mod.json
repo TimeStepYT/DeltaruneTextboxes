@@ -1,5 +1,5 @@
 {
-    "geode": "6.0.0",
+    "geode": "6.1.0",
     "gd": {
         "win": "2.2091",
         "android": "2.2091",
@@ -8,7 +8,7 @@
     },
     "id": "timestepyt.deltarune_textboxes",
     "name": "Deltarune Textboxes",
-    "version": "v1.7.6",
+    "version": "v1.7.8",
     "developer": "TimeStepYT",
     "description": "Makes Popups look like Deltarune",
     "links": {
@@ -57,6 +57,12 @@
         ]
     },
     "settings": {
+        "apiMode": {
+            "name": "Disable*",
+            "type": "bool",
+            "default": false,
+            "description": "Disables the popups from appearing all the time.\n\n<cy>*Other mods can still make them appear if they want to.</c>"
+        },
         "keybind-left": {
             "type": "keybind",
             "name": "Left Choice",
@@ -77,7 +83,6 @@
             "name": "Skip Text",
             "default": ["X", "Shift+RightShift", "Shift+LeftShift"]
         },
-
         "disableClickToProgress": {
             "name": "Don't progress by clicking",
             "type": "bool",

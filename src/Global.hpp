@@ -9,5 +9,6 @@
 namespace global {
     inline bool blockKeys = false;
     inline std::optional<DeltaruneMaps::CharacterData> lockedTextSound;
+    inline bool bypassDisable = false;
     // inline int debugVal = 0;
 }

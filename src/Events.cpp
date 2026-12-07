@@ -1,4 +1,5 @@
 #include "Events.hpp"
+#include "../include/API.hpp"
 #include "hooks/FLAlertLayer.hpp"
 
 using namespace geode::prelude;
@@ -11,6 +12,7 @@ $on_mod(Loaded) {
 
 // Only here to help the events to work. I don't need this in a header file.
 FLAlertLayer* createDialogBoxUnshown(cocos2d::CCNode* characterPortrait, std::string const& title, std::string const& text) {
+    deltarune_textboxes::setBypassDisabled(true);
     auto unmodifiedAlert = DeltaruneAlertLayer::create(title.c_str(), text, "OK");
     auto alert = static_cast<DeltaruneAlertLayer*>(unmodifiedAlert);
     

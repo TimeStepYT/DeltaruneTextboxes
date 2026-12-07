@@ -222,6 +222,11 @@ bool DeltaruneAlertLayer::init(FLAlertLayerProtocol* delegate, char const* title
     if (!res)
         return false;
 
+    if (Mod::get()->getSettingValue<bool>("apiMode") && !global::bypassDisable) {
+        this->m_fields->incompatible = true;
+        return true;
+    }
+
     NodeIDs::provideFor(this);
     
     //this->setID("FLAlertLayer");
@@ -437,6 +442,9 @@ void DeltaruneAlertLayer::openNextAlert() {
             auto alert = static_cast<DeltaruneAlertLayer*>(unmodifiedAlert);
 
             alert->setNextAlerts(objects);
+        }
+        else {
+            deltarune_textboxes::setBypassDisabled(false);
         }
         break;
     }

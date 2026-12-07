@@ -4,9 +4,10 @@
 
 class $modify(DeltaruneDialogLayer, DialogLayer) {
 	struct Fields {
-		DialogObject* dialogObject;
-		FLAlertLayer* alert;
-		CCLayer* dialogMainLayer;
+		DialogObject* dialogObject = nullptr;
+		FLAlertLayer* alert = nullptr;
+		CCLayer* dialogMainLayer = nullptr;
+		bool disableChanges = false;
 	};
 	void displayDialogObject(DialogObject*);
 	void changeDialogDesign(DialogObject*);
