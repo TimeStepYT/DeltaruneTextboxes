@@ -1,3 +1,8 @@
+### v1.7.7
+- Fixed a crash
+- Adjusted the design of popups with choices but no text (thanks abb2k!)
+- Added a setting to disable the popups so they are only used optionally by other mods
+
 ### v1.7.6
 - Fixed broken tags in about.md
 - Fixed weird text and heart positions

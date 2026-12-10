@@ -443,9 +443,8 @@ void DeltaruneAlertLayer::openNextAlert() {
 
             alert->setNextAlerts(objects);
         }
-        else {
-            deltarune_textboxes::setBypassDisabled(false);
-        }
+        else
+            global::bypassDisable = false;
         break;
     }
 }
@@ -613,11 +612,11 @@ void DeltaruneAlertLayer::pickChoice() {
         if (fields->dialog && dialogLayer)
             dialogLayer->keyBackClicked();
 
-        FLAlertLayer::onButtonTag(0);
+        this->onButtonTagCustom(0);
     } else if (btnSelected != 0) {
         done = true;
         
-        FLAlertLayer::onButtonTag(btnSelected - 1);
+        this->onButtonTagCustom(btnSelected - 1);
     }
 }
 
